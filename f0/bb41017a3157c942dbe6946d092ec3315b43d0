@@ -1,0 +1,16 @@
+src/sops/sopsRunner.ts
+  h_30afaad5482ce1 221,226,228-229,231-236,238,248-251,254-255,266
+src/test/unit/sopsRunnerProcess.test.ts
+  h_30afaad5482ce1 1-80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f0bb41017a3157c942dbe6946d092ec3315b43d0",
+  "prompts": {},
+  "humans": {
+    "h_30afaad5482ce1": {
+      "author": "JinxCappa <git@jinxcappa.dev>"
+    }
+  }
+}
