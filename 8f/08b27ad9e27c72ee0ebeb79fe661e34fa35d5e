@@ -1,0 +1,20 @@
+README.md
+  h_30afaad5482ce1 148-151
+src/providers/encryptedFileSystemProvider.ts
+  h_30afaad5482ce1 114-115
+src/services/settingsService.ts
+  h_30afaad5482ce1 27-30,84-85
+src/test/unit/encryptedFileSystemProvider.test.ts
+  h_30afaad5482ce1 272-289
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8f08b27ad9e27c72ee0ebeb79fe661e34fa35d5e",
+  "prompts": {},
+  "humans": {
+    "h_30afaad5482ce1": {
+      "author": "JinxCappa <git@jinxcappa.dev>"
+    }
+  }
+}
