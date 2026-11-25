@@ -1,0 +1,26 @@
+README.md
+  h_30afaad5482ce1 166-173,179-181
+src/providers/encryptedFileSystemProvider.ts
+  h_30afaad5482ce1 14,25-30,39,75,80,93,95-104,156-158,199,210,222,234-237,242-243,254,267,273,362-366,368,373-374,395,402,410,412,453-454,458-467,469-470,477-509,513-515,522-523,530-534,550-556,565-589,603-608
+src/sops/sopsRunner.ts
+  h_30afaad5482ce1 27,30,33-42,77-79,84-96,98-99,102,106
+src/test/helpers/encryptedEditorFixture.ts
+  h_30afaad5482ce1 23,25-26
+src/test/integration/encryptedEditorBaselines.test.ts
+  h_30afaad5482ce1 1-107
+src/test/unit/encryptedWriterFileSafety.test.ts
+  h_30afaad5482ce1 1-61
+src/test/unit/encryptedWriterSymlink.test.ts
+  h_30afaad5482ce1 1-102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6601d9f2c74f8dde379c48c419b37612cc167fdd",
+  "prompts": {},
+  "humans": {
+    "h_30afaad5482ce1": {
+      "author": "JinxCappa <git@jinxcappa.dev>"
+    }
+  }
+}
