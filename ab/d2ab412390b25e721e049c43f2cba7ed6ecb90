@@ -1,0 +1,26 @@
+README.md
+  h_30afaad5482ce1 156-168
+src/commands/encryptCommand.ts
+  h_30afaad5482ce1 19-26,40,61,68-70,72-74,76,80-83
+src/providers/encryptedFileSystemProvider.ts
+  h_30afaad5482ce1 11-13,21,28-32,39-42,57,186-190,192-246,252,256-259,262-314,323,328,338,354,357,367,371-375,377,380-382,386-390,407,420,423-425,427,517-524,530-532,541-542,547-556,561-577,595,597-598,602-603,682,685-688,703,726
+src/services/decryptedViewService.ts
+  h_30afaad5482ce1 9,125-196,239-243,253,267-279,287,303-306
+src/test/integration/encryptFileRace.test.ts
+  h_30afaad5482ce1 1-234
+src/test/integration/encryptedEditor.test.ts
+  h_30afaad5482ce1 456,458-477,489-491,496-498,503-505,513-516,540-541
+src/utils/textEncoding.ts
+  h_30afaad5482ce1 3,25-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "abd2ab412390b25e721e049c43f2cba7ed6ecb90",
+  "prompts": {},
+  "humans": {
+    "h_30afaad5482ce1": {
+      "author": "JinxCappa <git@jinxcappa.dev>"
+    }
+  }
+}
