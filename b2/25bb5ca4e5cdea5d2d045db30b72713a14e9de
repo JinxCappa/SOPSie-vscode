@@ -1,0 +1,18 @@
+src/sops/sopsDetector.ts
+  h_30afaad5482ce1 61-66
+src/test/integration/encryptedEditor.test.ts
+  h_30afaad5482ce1 596-597
+src/test/unit/sopsDetector.test.ts
+  h_30afaad5482ce1 36-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b225bb5ca4e5cdea5d2d045db30b72713a14e9de",
+  "prompts": {},
+  "humans": {
+    "h_30afaad5482ce1": {
+      "author": "JinxCappa <git@jinxcappa.dev>"
+    }
+  }
+}
