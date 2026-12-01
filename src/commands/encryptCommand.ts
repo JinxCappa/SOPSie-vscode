@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 import { SopsRunner } from '../sops/sopsRunner';
 import { SopsDetector } from '../sops/sopsDetector';
 import { ConfigManager } from '../config/configManager';
+import { DecryptionSnapshot } from '../state/fileStateTracker';
 import { handleError } from '../utils/errorHandler';
 import { logger } from '../services/loggerService';
 
@@ -13,7 +14,9 @@ export function registerEncryptCommand(
     sopsRunner: SopsRunner,
     sopsDetector: SopsDetector,
     configManager: ConfigManager,
-    onEncrypted: (uri: vscode.Uri) => Promise<void>
+    onEncrypted: (uri: vscode.Uri) => Promise<void>,
+    getDecryptionSnapshot: (uri: vscode.Uri) => DecryptionSnapshot | undefined,
+    clearDecryptedState: (uri: vscode.Uri) => void
 ): vscode.Disposable {
     return vscode.commands.registerCommand('sopsie.encrypt', async () => {
         const editor = vscode.window.activeTextEditor;
@@ -57,7 +60,8 @@ export function registerEncryptCommand(
                     const { encrypted } = await sopsRunner.encryptContentIfChanged(
                         content,
                         uri.fsPath,
-                        configPath ?? undefined
+                        configPath ?? undefined,
+                        getDecryptionSnapshot(uri)
                     );
 
                     // Replace editor content with encrypted content
@@ -67,7 +71,13 @@ export function registerEncryptCommand(
                         editor.document.positionAt(content.length)
                     );
                     edit.replace(uri, fullRange, encrypted);
-                    await vscode.workspace.applyEdit(edit);
+                    if (!await vscode.workspace.applyEdit(edit)) {
+                        throw new Error('Failed to replace the editor content with ciphertext');
+                    }
+
+                    // The buffer is ciphertext now, so the save below must
+                    // not run auto-encrypt on it again
+                    clearDecryptedState(uri);
 
                     // Save the file
                     await editor.document.save();

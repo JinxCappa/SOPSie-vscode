@@ -1,9 +1,10 @@
+import * as fs from 'fs';
 import * as vscode from 'vscode';
 import { ConfigManager } from '../config/configManager';
 import { SopsDetector } from '../sops/sopsDetector';
 import { SopsRunner } from '../sops/sopsRunner';
 import { SettingsService } from '../services/settingsService';
-import { FileStateTracker } from '../state/fileStateTracker';
+import { DecryptionSnapshot, FileStateTracker } from '../state/fileStateTracker';
 import { handleError } from '../utils/errorHandler';
 import { getErrorMessage } from '../utils/errorUtils';
 
@@ -82,12 +83,13 @@ export class AutoBehaviorHandler {
     /**
      * Mark a file as decrypted (called after successful decrypt operations)
      */
-    markDecrypted(uri: vscode.Uri): void {
-        this.fileStateTracker.markDecrypted(uri);
+    markDecrypted(uri: vscode.Uri, snapshot?: DecryptionSnapshot): void {
+        this.fileStateTracker.markDecrypted(uri, snapshot);
     }
 
     private async autoDecryptDocument(doc: vscode.TextDocument): Promise<void> {
         try {
+            const ciphertext = await fs.promises.readFile(doc.uri.fsPath, 'utf8');
             const decrypted = await vscode.window.withProgress(
                 {
                     location: vscode.ProgressLocation.Notification,
@@ -109,7 +111,10 @@ export class AutoBehaviorHandler {
             await vscode.workspace.applyEdit(edit);
 
             // Mark as decrypted for save behavior tracking
-            this.fileStateTracker.markDecrypted(doc.uri);
+            this.fileStateTracker.markDecrypted(doc.uri, {
+                ciphertext,
+                plaintext: doc.getText()
+            });
         } catch (error) {
             // Show error but don't block - user can manually decrypt
             vscode.window.showWarningMessage(
@@ -132,7 +137,8 @@ export class AutoBehaviorHandler {
             const { encrypted } = await this.sopsRunner.encryptContentIfChanged(
                 content,
                 doc.uri.fsPath,
-                configPath ?? undefined
+                configPath ?? undefined,
+                this.fileStateTracker.getSnapshot(doc.uri)
             );
 
             // Mark as encrypted AFTER successful encryption

@@ -171,6 +171,70 @@ suite('sopsRunner.encryptContentIfChanged', () => {
         assert.deepStrictEqual(result, { encrypted: 'NEW-CIPHERTEXT', changed: true });
     });
 
+    test('returns the snapshot ciphertext when plaintext matches it', async () => {
+        // autosave already wrote the plaintext over the ciphertext
+        await fs.promises.writeFile(filePath, 'key: value\n', 'utf8');
+        stub(async () => {
+            throw new Error('sops metadata not found');
+        });
+
+        const result = await runner.encryptContentIfChanged(
+            'key: value\n',
+            filePath,
+            undefined,
+            { ciphertext: 'SNAPSHOT-CIPHERTEXT', plaintext: 'key: value\n' }
+        );
+
+        assert.deepStrictEqual(result, { encrypted: 'SNAPSHOT-CIPHERTEXT', changed: true });
+        assert.strictEqual(encryptCalls, 0);
+    });
+
+    test('returns the snapshot ciphertext unchanged when it is still on disk', async () => {
+        await fs.promises.writeFile(filePath, 'SNAPSHOT-CIPHERTEXT', 'utf8');
+        stub(async () => {
+            throw new Error('decrypt must not be needed');
+        });
+
+        const result = await runner.encryptContentIfChanged(
+            'key: value\n',
+            filePath,
+            undefined,
+            { ciphertext: 'SNAPSHOT-CIPHERTEXT', plaintext: 'key: value\n' }
+        );
+
+        assert.deepStrictEqual(result, { encrypted: 'SNAPSHOT-CIPHERTEXT', changed: false });
+    });
+
+    test('ignores the snapshot when the file changed after decrypt', async () => {
+        await fs.promises.writeFile(filePath, 'NEWER-CIPHERTEXT', 'utf8');
+        stub(async () => 'key: newer\n');
+
+        const result = await runner.encryptContentIfChanged(
+            'key: value\n',
+            filePath,
+            undefined,
+            { ciphertext: 'SNAPSHOT-CIPHERTEXT', plaintext: 'key: value\n' }
+        );
+
+        assert.deepStrictEqual(result, { encrypted: 'NEW-CIPHERTEXT', changed: true });
+    });
+
+    test('ignores the snapshot when plaintext differs from it', async () => {
+        await fs.promises.writeFile(filePath, 'key: other\n', 'utf8');
+        stub(async () => {
+            throw new Error('sops metadata not found');
+        });
+
+        const result = await runner.encryptContentIfChanged(
+            'key: other\n',
+            filePath,
+            undefined,
+            { ciphertext: 'SNAPSHOT-CIPHERTEXT', plaintext: 'key: value\n' }
+        );
+
+        assert.deepStrictEqual(result, { encrypted: 'NEW-CIPHERTEXT', changed: true });
+    });
+
     test('encrypts when the file changes while it is being decrypted', async () => {
         await fs.promises.writeFile(filePath, 'OLD-CIPHERTEXT', 'utf8');
         stub(async () => {

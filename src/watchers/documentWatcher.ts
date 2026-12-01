@@ -9,7 +9,7 @@ import { DecryptedContentProvider } from '../providers/decryptedContentProvider'
 import { SettingsService } from '../services/settingsService';
 import { EditorGroupTracker } from '../services/editorGroupTracker';
 import { DecryptedViewService } from '../services/decryptedViewService';
-import { FileStateTracker } from '../state/fileStateTracker';
+import { DecryptionSnapshot, FileStateTracker } from '../state/fileStateTracker';
 import { AutoBehaviorHandler } from '../handlers/autoBehaviorHandler';
 import { FileEncryptionState, SOPS_DECRYPTED_SCHEME } from '../types';
 import { logger } from '../services/loggerService';
@@ -83,9 +83,24 @@ export class DocumentWatcher implements vscode.Disposable {
      * Mark a file as decrypted (for tracking save behavior).
      * Called after successful decrypt operations.
      */
-    async markDecrypted(uri: vscode.Uri): Promise<void> {
-        this.autoBehaviorHandler.markDecrypted(uri);
+    async markDecrypted(uri: vscode.Uri, snapshot?: DecryptionSnapshot): Promise<void> {
+        this.autoBehaviorHandler.markDecrypted(uri, snapshot);
         await this.updateContext(uri);
+    }
+
+    /**
+     * What the file was decrypted from by a decrypt-in-place, if anything.
+     */
+    getDecryptionSnapshot(uri: vscode.Uri): DecryptionSnapshot | undefined {
+        return this.fileStateTracker.getSnapshot(uri);
+    }
+
+    /**
+     * Forget that a file is decrypted without refreshing its views, for a
+     * buffer that already holds ciphertext but is not saved yet.
+     */
+    clearDecryptedState(uri: vscode.Uri): void {
+        this.fileStateTracker.markEncrypted(uri);
     }
 
     /**
