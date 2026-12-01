@@ -25,6 +25,16 @@ suite('fileStateTracker', () => {
         assert.strictEqual(t.isMarkedDecrypted(a), false);
     });
 
+    test('keeps the decryption snapshot until marked encrypted', () => {
+        const t = new FileStateTracker();
+        const snapshot = { ciphertext: 'CIPHERTEXT', plaintext: 'key: value\n' };
+        t.markDecrypted(a, snapshot);
+        assert.deepStrictEqual(t.getSnapshot(a), snapshot);
+        assert.strictEqual(t.getSnapshot(b), undefined);
+        t.markEncrypted(a);
+        assert.strictEqual(t.getSnapshot(a), undefined);
+    });
+
     test('markDecrypted is idempotent', () => {
         const t = new FileStateTracker();
         t.markDecrypted(a);

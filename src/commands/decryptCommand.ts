@@ -1,6 +1,8 @@
+import * as fs from 'fs';
 import * as vscode from 'vscode';
 import { SopsRunner } from '../sops/sopsRunner';
 import { SopsDetector } from '../sops/sopsDetector';
+import { DecryptionSnapshot } from '../state/fileStateTracker';
 import { handleError } from '../utils/errorHandler';
 import { logger } from '../services/loggerService';
 
@@ -11,7 +13,7 @@ import { logger } from '../services/loggerService';
 export function registerDecryptCommand(
     sopsRunner: SopsRunner,
     sopsDetector: SopsDetector,
-    onDecrypted: (uri: vscode.Uri) => Promise<void>
+    onDecrypted: (uri: vscode.Uri, snapshot: DecryptionSnapshot) => Promise<void>
 ): vscode.Disposable {
     return vscode.commands.registerCommand('sopsie.decrypt', async () => {
         const editor = vscode.window.activeTextEditor;
@@ -45,6 +47,7 @@ export function registerDecryptCommand(
                     cancellable: false
                 },
                 async () => {
+                    const ciphertext = await fs.promises.readFile(uri.fsPath, 'utf8');
                     const decrypted = await sopsRunner.decrypt(uri.fsPath);
 
                     // Replace editor content with decrypted content
@@ -57,7 +60,10 @@ export function registerDecryptCommand(
                     await vscode.workspace.applyEdit(edit);
 
                     // Notify that file was decrypted
-                    await onDecrypted(uri);
+                    await onDecrypted(uri, {
+                        ciphertext,
+                        plaintext: editor.document.getText()
+                    });
                 }
             );
 

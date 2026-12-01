@@ -4,6 +4,7 @@ import * as os from 'os';
 import * as path from 'path';
 import { SopsError, SopsErrorType } from '../types';
 import { SettingsService } from '../services/settingsService';
+import { DecryptionSnapshot } from '../state/fileStateTracker';
 import { logger } from '../services/loggerService';
 import { getErrorMessage } from '../utils/errorUtils';
 
@@ -120,13 +121,26 @@ export class SopsRunner {
      * by comparing before it writes; this does the same for the editor flows.
      *
      * @param configPath Optional path to .sops.yaml/.sops.yml config file
+     * @param snapshot What the buffer was decrypted from, used when the
+     *     file on disk no longer holds that ciphertext (autosave wrote the
+     *     plaintext over it)
      * @returns The ciphertext to write, and whether it differs from the file
      */
     async encryptContentIfChanged(
         content: string,
         filePath: string,
-        configPath?: string
+        configPath?: string,
+        snapshot?: DecryptionSnapshot
     ): Promise<{ encrypted: string; changed: boolean }> {
+        if (snapshot && snapshot.plaintext === content) {
+            // Anything else on disk means the file changed after decrypt
+            const onDisk = await SopsRunner.readFileOrUndefined(filePath);
+            if (onDisk === snapshot.ciphertext || onDisk === snapshot.plaintext) {
+                logger.debug(`SopsRunner: ${filePath} unchanged since decrypt, keeping its ciphertext`);
+                return { encrypted: snapshot.ciphertext, changed: onDisk !== snapshot.ciphertext };
+            }
+        }
+
         const before = await SopsRunner.readFileOrUndefined(filePath);
         if (before) {
             try {

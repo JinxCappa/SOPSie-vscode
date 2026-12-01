@@ -80,7 +80,7 @@ export async function activate(context: vscode.ExtensionContext) {
         registerDecryptCommand(
             sopsRunner,
             sopsDetector,
-            (uri) => documentWatcher.markDecrypted(uri)
+            (uri, snapshot) => documentWatcher.markDecrypted(uri, snapshot)
         )
     );
 
@@ -89,7 +89,9 @@ export async function activate(context: vscode.ExtensionContext) {
             sopsRunner,
             sopsDetector,
             configManager,
-            (uri) => documentWatcher.markEncrypted(uri)
+            (uri) => documentWatcher.markEncrypted(uri),
+            (uri) => documentWatcher.getDecryptionSnapshot(uri),
+            (uri) => documentWatcher.clearDecryptedState(uri)
         )
     );
 
