@@ -1,0 +1,73 @@
+src/providers/encryptedFileSystemProvider.ts
+  h_30afaad5482ce1 1-12,19-23,25-234,240-241,243-270,272-601
+  h_30afaad5482ce1 13-18,24,235-239,242,271
+src/providers/statusBarProvider.ts
+  h_30afaad5482ce1 24-25,32-46
+src/services/editorGroupTracker.ts
+  h_30afaad5482ce1 199
+src/test/integration/nativeEditorLanguage.test.ts
+  h_30afaad5482ce1 1-57
+src/test/integration/encryptedEditorEncoding.test.ts
+  h_30afaad5482ce1 1-89
+README.md
+  h_30afaad5482ce1 8,11,43,65,70,77,109,136-175,198,200
+CHANGELOG.md
+  h_30afaad5482ce1 8-16
+src/test/unit/encryptedFileSystemProvider.test.ts
+  h_30afaad5482ce1 1-283,315-384
+  h_30afaad5482ce1 284-314
+package.json
+  h_30afaad5482ce1 17-18,82,179,199,215,232,310
+src/test/integration/revertLineEndings.test.ts
+  h_30afaad5482ce1 1-50
+src/commands/editInPlaceCommand.ts
+  h_30afaad5482ce1 8,34
+src/commands/encryptCommand.ts
+  h_30afaad5482ce1 5-7,15-17,30-41,63-65
+src/commands/decryptCommand.ts
+  h_30afaad5482ce1 2,9,12-13,40-44
+src/types.ts
+  h_30afaad5482ce1 108-110
+src/test/unit/encryptedFileOwnership.test.ts
+  h_30afaad5482ce1 1,4-5,7-8,10-11,13-15,17-20,22,24,26-30,32-33,36-41,43,45-52,55-77,79-81,84-93
+src/utils/textEncoding.ts
+  h_30afaad5482ce1 1-24
+src/services/decryptedViewService.ts
+  h_30afaad5482ce1 3-4,23,27,114-124,126-127,129-130,132-138,141-146,149-151,153-154,158,160,165-232,249-250,261-288,379,386
+src/handlers/autoBehaviorHandler.ts
+  h_30afaad5482ce1 5,8,10-11,16,19-24,28,30-35,37-39
+src/test/integration/decryptedViewService.test.ts
+  h_30afaad5482ce1 1-306
+src/extension.ts
+  h_30afaad5482ce1 16-17,42-45,47,76-77,83-84,91-93,188-192,217
+src/watchers/documentWatcher.ts
+  h_30afaad5482ce1 11,13,39-40,47,79,81,91-92,109-116,154,210,217-219,229,233,245-247
+src/commands/switchToEditInPlaceCommand.ts
+  h_30afaad5482ce1 10
+src/test/integration/encryptedEditor.test.ts
+  h_30afaad5482ce1 1-595,603-616
+  h_30afaad5482ce1 596-602
+src/test/unit/saveQueueOrdering.test.ts
+  h_30afaad5482ce1 1-35
+src/test/helpers/encryptedEditorFixture.ts
+  h_30afaad5482ce1 2,6-8,10-25,28-34,38-60,62-63,65-66
+src/test/unit/autoBehaviorHandler.test.ts
+  h_30afaad5482ce1 1-28
+src/test/unit/noOpSaveConflict.test.ts
+  h_30afaad5482ce1 1-69
+src/test/unit/stagedSaveConflict.test.ts
+  h_30afaad5482ce1 1-67
+src/test/integration/ciphertextRetention.test.ts
+  h_30afaad5482ce1 1-147
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "13f1159b986f0ce841a2f1978edc71c41447d038",
+  "prompts": {},
+  "humans": {
+    "h_30afaad5482ce1": {
+      "author": "JinxCappa <git@jinxcappa.dev>"
+    }
+  }
+}
