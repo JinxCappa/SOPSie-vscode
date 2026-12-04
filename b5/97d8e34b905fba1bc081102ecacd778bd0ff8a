@@ -1,0 +1,28 @@
+package.json
+  s_ac4524456f21dd::t_83dc8c3eb467aa 215
+  s_4ff0493a0fdb10::t_44533ac131aed4 135,139
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b597d8e34b905fba1bc081102ecacd778bd0ff8a",
+  "prompts": {},
+  "sessions": {
+    "s_4ff0493a0fdb10": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23e55-f395-79c1-ba7a-98d8ddbec610",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "JinxCappa <git@jinxcappa.dev>"
+    },
+    "s_ac4524456f21dd": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1caf2-1c91-7641-b40d-5e3aae106c46",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "JinxCappa <git@jinxcappa.dev>"
+    }
+  }
+}
